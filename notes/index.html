@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notes — Kartik Misra</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -26,26 +26,24 @@
 
         <section class="section is-visible">
             <h2 class="section-title">Topics</h2>
-            <p class="section-subtitle">Structured lecture notes, derivations, and code references</p>
+            <p class="section-subtitle">Organized by subject</p>
 
-            <div class="topic-grid">
-                <a href="/notes/sql/" class="topic-card">
-                    <div class="topic-meta">Databases · Queries</div>
-                    <h3>SQL</h3>
-                    <p>Window functions, CTEs, query optimization, indexing, and PostgreSQL / DuckDB patterns.</p>
-                </a>
+            <div class="achievements-list">
+                <div class="achievement-item">
+                    <div class="achievement-year">01</div>
+                    <div class="achievement-content">
+                        <h3><a href="/notes/sql/">SQL</a></h3>
+                        <p>Window functions, CTEs, query optimization, indexing, and PostgreSQL / DuckDB patterns.</p>
+                    </div>
+                </div>
 
-                <a href="/notes/machine-learning/" class="topic-card">
-                    <div class="topic-meta">Algorithms · Modeling</div>
-                    <h3>Machine Learning</h3>
-                    <p>Gradient boosting, probability calibration, feature engineering, anomaly detection, and RAG.</p>
-                </a>
-
-                <a href="/notes/statistics/" class="topic-card">
-                    <div class="topic-meta">Theory · Inference</div>
-                    <h3>Statistics</h3>
-                    <p>Asymptotic inference, MLE, GLMs, time series analysis, and non-parametric methods.</p>
-                </a>
+                <div class="achievement-item">
+                    <div class="achievement-year">02</div>
+                    <div class="achievement-content">
+                        <h3><a href="/notes/supervised-machine-learning/">Supervised Machine Learning</a></h3>
+                        <p>Linear models, tree ensembles, gradient boosting, probability calibration, and evaluation metrics.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
