@@ -9,7 +9,7 @@
         "slug": "general",
         "title": "Sql \u2014 Core Notes",
         "code": "TOP-1.0",
-        "description": "6 uploaded PDF note(s) in Sql.",
+        "description": "8 uploaded PDF note(s) in Sql.",
         "pdfs": [
           {
             "title": "01 Foundation Notes",
@@ -51,6 +51,20 @@
             "date": "2026-12",
             "pages": "PDF",
             "file": "notes/SQL/06-Window Functions Notes.pdf",
+            "summary": "Lecture notes & proofs \u2014 Sql."
+          },
+          {
+            "title": "07 Functions Notes",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/SQL/07-Functions Notes.pdf",
+            "summary": "Lecture notes & proofs \u2014 Sql."
+          },
+          {
+            "title": "08 Miscellaneous Notes",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/SQL/08-Miscellaneous Notes.pdf",
             "summary": "Lecture notes & proofs \u2014 Sql."
           }
         ]
