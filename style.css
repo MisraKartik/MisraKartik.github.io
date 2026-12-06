@@ -472,3 +472,62 @@ a:focus-visible, .social-btn:focus-visible {
     outline: 2px solid var(--ft-teal);
     outline-offset: 3px;
 }
+
+/* ---------- Topic Cards Grid ---------- */
+.topic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.topic-card {
+    display: flex;
+    align-items: center;
+    background: var(--ft-white);
+    border: 1px solid var(--ft-border);
+    border-top: 3px solid var(--ft-teal);
+    padding: 26px 24px;
+    text-decoration: none;
+    color: var(--ft-black);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.topic-card:hover {
+    transform: translateY(-3px);
+    border-top-color: var(--ft-claret);
+    background: var(--ft-salmon);
+}
+
+.topic-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ft-black);
+    margin: 0;
+}
+
+.topic-card:hover h3 {
+    color: var(--ft-teal);
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ft-grey);
+    margin-bottom: 14px;
+}
+.breadcrumb a {
+    color: var(--ft-teal);
+    text-decoration: none;
+}
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .topic-grid { grid-template-columns: 1fr; }
+}
