@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "slug": "sql",
+    "title": "Sql",
+    "code": "DOM-01",
+    "description": "1 topic collection(s) under Sql.",
+    "topics": [
+      {
+        "slug": "general",
+        "title": "Sql \u2014 Core Notes",
+        "code": "TOP-1.0",
+        "description": "2 uploaded PDF note(s) in Sql.",
+        "pdfs": [
+          {
+            "title": "Sql Foundation Notes",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/SQL/SQL Foundation Notes.pdf",
+            "summary": "Lecture notes & proofs \u2014 Sql."
+          },
+          {
+            "title": "Sql Window Functions Notes",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/SQL/SQL Window Functions Notes.pdf",
+            "summary": "Lecture notes & proofs \u2014 Sql."
+          }
+        ]
+      }
+    ]
+  }
+]
