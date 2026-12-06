@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'notes/**/*.pdf'
+      - '.github/workflows/build-vault.yml'
 
 permissions:
   contents: write
@@ -17,8 +18,18 @@ jobs:
           python3 - << 'EOF'
           import os, json, datetime
 
-          def prettify(slug):
-              return slug.replace('-', ' ').replace('_', ' ').title()
+          def prettify(s):
+              return s.replace('-', ' ').replace('_', ' ').title()
+
+          def make_pdf_entry(fname, rel_path, full_path, topic_label):
+              mtime = datetime.date.fromtimestamp(os.path.getmtime(full_path))
+              return {
+                  "title": prettify(os.path.splitext(fname)[0]),
+                  "date": mtime.strftime("%Y-%m"),
+                  "pages": "PDF",
+                  "file": rel_path,
+                  "summary": f"Lecture notes & proofs — {topic_label}."
+              }
 
           vault = []
           base = 'notes'
@@ -26,34 +37,45 @@ jobs:
               d_path = os.path.join(base, domain)
               if not os.path.isdir(d_path) or domain.startswith('.'):
                   continue
+
               topics = []
+              # 1. Catch PDFs placed directly inside notes/<domain>/
+              direct_pdfs = [
+                  make_pdf_entry(f, f"{base}/{domain}/{f}", os.path.join(d_path, f), prettify(domain))
+                  for f in sorted(os.listdir(d_path))
+                  if f.lower().endswith('.pdf')
+              ]
+              if direct_pdfs:
+                  topics.append({
+                      "slug": "general",
+                      "title": f"{prettify(domain)} — Core Notes",
+                      "code": f"TOP-{d_idx}.0",
+                      "description": f"{len(direct_pdfs)} uploaded PDF note(s) in {prettify(domain)}.",
+                      "pdfs": direct_pdfs
+                  })
+
+              # 2. Catch PDFs inside topic subfolders notes/<domain>/<topic>/
               for t_idx, topic in enumerate(sorted(os.listdir(d_path)), 1):
                   t_path = os.path.join(d_path, topic)
                   if not os.path.isdir(t_path) or topic.startswith('.'):
                       continue
-                  pdfs = []
-                  for fname in sorted(os.listdir(t_path)):
-                      if fname.lower().endswith('.pdf'):
-                          fpath = f"{base}/{domain}/{topic}/{fname}"
-                          mtime = datetime.date.fromtimestamp(os.path.getmtime(os.path.join(t_path, fname)))
-                          pdfs.append({
-                              "title": prettify(os.path.splitext(fname)[0]),
-                              "date": mtime.strftime("%Y-%m"),
-                              "pages": "PDF",
-                              "file": fpath,
-                              "summary": f"Lecture notes & proofs — {prettify(topic)}."
-                          })
+                  pdfs = [
+                      make_pdf_entry(f, f"{base}/{domain}/{topic}/{f}", os.path.join(t_path, f), prettify(topic))
+                      for f in sorted(os.listdir(t_path))
+                      if f.lower().endswith('.pdf')
+                  ]
                   if pdfs:
                       topics.append({
-                          "slug": topic,
+                          "slug": topic.lower().replace(' ', '-'),
                           "title": prettify(topic),
                           "code": f"TOP-{d_idx}.{t_idx}",
                           "description": f"{len(pdfs)} uploaded PDF note(s) in {prettify(topic)}.",
                           "pdfs": pdfs
                       })
+
               if topics:
                   vault.append({
-                      "slug": domain,
+                      "slug": domain.lower().replace(' ', '-'),
                       "title": prettify(domain),
                       "code": f"DOM-0{d_idx}",
                       "description": f"{len(topics)} topic collection(s) under {prettify(domain)}.",
