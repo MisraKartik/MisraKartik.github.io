@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "supervised-ml",
+    "title": "Supervised Machine Learning",
+    "code": "DOM-01",
+    "description": "Parametric and non-parametric predictive modeling, loss functions, regularization, and ensemble methods.",
+    "topics": [
+      {
+        "slug": "linear-regression",
+        "title": "Linear Regression & Diagnostics",
+        "code": "TOP-1.1",
+        "description": "Projection geometry, Gauss-Markov theorem, influence diagnostics (Cook's D, DFFITS), and shrinkage estimators.",
+        "pdfs": [
+          {
+            "title": "01. Geometry of OLS & Orthogonal Projections",
+            "date": "2026-10",
+            "pages": "14 pp.",
+            "file": "notes/supervised-ml/linear-regression/01-ols-geometry-projections.pdf",
+            "summary": "Hat matrix properties, Cochran's theorem, and geometric interpretation of R-squared."
+          },
+          {
+            "title": "02. Residual Diagnostics, Leverage & Outliers",
+            "date": "2026-10",
+            "pages": "18 pp.",
+            "file": "notes/supervised-ml/linear-regression/02-gauss-markov-residuals.pdf",
+            "summary": "Studentized residuals, Cook's distance, VIF multicollinearity, and heteroskedasticity tests."
+          },
+          {
+            "title": "03. Ridge, Lasso & Elastic Net Regularization",
+            "date": "2026-11",
+            "pages": "12 pp.",
+            "file": "notes/supervised-ml/linear-regression/03-ridge-lasso-shrinkage.pdf",
+            "summary": "Bias-variance tradeoff, L1 subgradient geometry, and coordinate descent."
+          }
+        ]
+      },
+      {
+        "slug": "gradient-boosting",
+        "title": "Gradient Boosted Decision Trees",
+        "code": "TOP-1.2",
+        "description": "Functional gradient descent, second-order Taylor approximations (XGBoost), and leaf-wise splitting.",
+        "pdfs": [
+          {
+            "title": "01. Functional Gradient Descent & XGBoost Objective",
+            "date": "2026-10",
+            "pages": "16 pp.",
+            "file": "notes/supervised-ml/gradient-boosting/gbdt-math-derivation.pdf",
+            "summary": "Derivation of optimal leaf weights and split gain criteria under regularized loss."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sql",
+    "title": "SQL & Analytical Querying",
+    "code": "DOM-02",
+    "description": "Relational algebra, window frames, CTE recursion, and query execution plans in PostgreSQL and DuckDB.",
+    "topics": [
+      {
+        "slug": "window-functions",
+        "title": "Window Functions & Frame Clauses",
+        "code": "TOP-2.1",
+        "description": "PARTITION BY, ROWS vs RANGE frames, running aggregates, and cohort retention queries.",
+        "pdfs": [
+          {
+            "title": "01. Analytical Window Functions & Frame Semantics",
+            "date": "2026-06",
+            "pages": "11 pp.",
+            "file": "notes/sql/window-functions/analytic-queries-guide.pdf",
+            "summary": "Deep dive into LEAD/LAG, NTILE, moving averages, and gap-and-island patterns."
+          }
+        ]
+      }
+    ]
+  }
+]
