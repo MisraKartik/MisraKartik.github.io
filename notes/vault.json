@@ -81,7 +81,7 @@
         "slug": "linear-regression",
         "title": "Linear Regression",
         "code": "TOP-2.1",
-        "description": "6 uploaded PDF note(s) in Linear Regression.",
+        "description": "8 uploaded PDF note(s) in Linear Regression.",
         "pdfs": [
           {
             "title": "01 Assumptions",
@@ -123,6 +123,20 @@
             "date": "2026-12",
             "pages": "PDF",
             "file": "notes/Supervised Machine Learning/Linear Regression/06-Homoscedasticity.pdf",
+            "summary": "Lecture notes & proofs \u2014 Linear Regression."
+          },
+          {
+            "title": "07 Autocorrelation",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/Supervised Machine Learning/Linear Regression/07-Autocorrelation.pdf",
+            "summary": "Lecture notes & proofs \u2014 Linear Regression."
+          },
+          {
+            "title": "08 Linearity",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/Supervised Machine Learning/Linear Regression/08-Linearity.pdf",
             "summary": "Lecture notes & proofs \u2014 Linear Regression."
           }
         ]
