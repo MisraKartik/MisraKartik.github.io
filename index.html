@@ -1,120 +1,590 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kartik Misra — Portfolio</title>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartik Misra | Statistician & Data Scientist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .project-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
 </head>
-<body>
-    <div class="container">
-        <header class="masthead">
-            <a href="/" class="mark">KARTIK MISRA</a>
-            <nav class="masthead-nav">
-                <a href="/" class="active">Home</a>
-                <a href="/notes/">Notes</a>
-            </nav>
-            <div class="issue" id="issue-date">STATISTICS · ML · QUANT</div>
-        </header>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-indigo-500 selection:text-white">
 
-        <div class="ticker-wrap">
-            <div class="ticker" id="ticker">
-                <span>STATISTICS</span><span>MACHINE LEARNING</span><span>QUANTITATIVE FINANCE</span><span>TIME SERIES</span><span>IIT KANPUR</span><span>SHAP &amp; CALIBRATION</span><span>STATISTICS</span><span>MACHINE LEARNING</span><span>QUANTITATIVE FINANCE</span><span>TIME SERIES</span><span>IIT KANPUR</span><span>SHAP &amp; CALIBRATION</span>
-            </div>
+  <!-- Top Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-slate-950/80 glass-card">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-mono font-semibold text-sm tracking-tight flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 dark:bg-emerald-400 animate-pulse"></span>
+        <span>kartik.misra<span class="text-indigo-600 dark:text-emerald-400">~stats</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#journey" class="hover:text-indigo-600 dark:hover:text-emerald-400 transition">Academic Journey</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-emerald-400 transition">Projects</a>
+        <a href="#achievements" class="hover:text-indigo-600 dark:hover:text-emerald-400 transition">Achievements</a>
+        <a href="#stack" class="hover:text-indigo-600 dark:hover:text-emerald-400 transition">Stack</a>
+        <a href="notes.html" class="px-3.5 py-1.5 rounded-lg bg-indigo-600/10 text-indigo-700 dark:bg-emerald-400/10 dark:text-emerald-300 border border-indigo-600/20 dark:border-emerald-400/20 hover:bg-indigo-600 hover:text-white dark:hover:bg-emerald-400 dark:hover:text-slate-950 transition">
+          Notes Vault →
+        </a>
+      </nav>
+
+      <!-- Prior / Posterior Theme Toggle -->
+      <button id="themeToggle" class="font-mono text-xs px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-emerald-400 transition flex items-center gap-2">
+        <span id="themeDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span id="themeLabel">Mode: Prior</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section with Live Stochastic Canvas -->
+  <section class="relative min-h-[88vh] flex items-center pt-20 overflow-hidden">
+    <canvas id="stochasticCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65 dark:opacity-50"></canvas>
+    
+    <div class="relative z-10 max-w-6xl mx-auto px-6 py-16 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-8 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-indigo-50 dark:bg-slate-900 border border-indigo-200 dark:border-slate-800 text-indigo-700 dark:text-emerald-400">
+          <span>M.Sc. Statistics @ IIT Kanpur</span>
+          <span>•</span>
+          <span>CPI: 8.86 / 10</span>
         </div>
 
-        <!-- Hero Section -->
-        <section class="hero">
-            <p class="subtitle">Welcome to my portfolio</p>
-            <h1>Kartik Misra</h1>
-            <p class="tagline">Scholar, AI/ML Scientist</p>
-            <div class="hero-rule"><span class="dot"></span> Kanpur, India · MSc Statistics, IIT Kanpur</div>
-        </section>
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.1]">
+          Kartik Misra
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-emerald-400 dark:to-cyan-300 mt-1">
+            Statistical Modeling & Quantitative Analytics.
+          </span>
+        </h1>
 
-        <!-- About Section -->
-        <section class="section about-section">
-            <h2 class="section-title">About</h2>
-            <p class="section-subtitle">A brief introduction</p>
-            <p class="about-lead">I am a full-time statistician, part-time mathematician, and an aspiring data analyst — based out of Kanpur, currently in my 3rd semester of a masters at IIT Kanpur.</p>
-        </section>
+        <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+          Graduate statistician building rigorous econometric frameworks, predictive risk pipelines, and open-source statistical software in <strong>R</strong>, <strong>Python</strong>, and <strong>SQL</strong>.
+        </p>
 
-        <!-- Achievements Section -->
-        <section class="section achievements-section">
-            <h2 class="section-title">Achievements</h2>
-            <p class="section-subtitle">In chronological order</p>
-            <div class="achievements-list">
-                <div class="achievement-item">
-                    <div class="achievement-year">2026</div>
-                    <div class="achievement-content">
-                        <h3>Recipient of Academic Excellence Award</h3>
-                        <p>Won the annual academic excellence award from the Department of Statistics, IIT Kanpur</p>
-                    </div>
-                </div>
-                <div class="achievement-item">
-                    <div class="achievement-year">2025</div>
-                    <div class="achievement-content">
-                        <h3>AIR 50 in IIT-JAM MS (Statistics)</h3>
-                    </div>
-                </div>
-                <div class="achievement-item">
-                    <div class="achievement-year">2025</div>
-                    <div class="achievement-content">
-                        <h3>AIR 62 in IIT-JAM MA (Mathematics)</h3>
-                    </div>
-                </div>
-                <div class="achievement-item">
-                    <div class="achievement-year">2021–24</div>
-                    <div class="achievement-content">
-                        <h3>Recipient of Inspire Scholarship</h3>
-                        <p>Received the Inspire Scholarship from the Department of Science and Technology, Government of India</p>
-                    </div>
-                </div>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#projects" class="px-6 py-3 rounded-xl bg-slate-900 text-white dark:bg-emerald-400 dark:text-slate-950 font-medium text-sm hover:opacity-90 transition shadow-sm">
+            Explore Research & Projects
+          </a>
+          <a href="notes.html" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 font-medium text-sm hover:border-indigo-500 dark:hover:border-emerald-400 transition">
+            Browse Lecture Notes
+          </a>
+          <a href="https://github.com/MisraKartik" target="_blank" rel="noopener" class="px-4 py-3 text-sm font-mono text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 transition">
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Distribution Summary Card -->
+      <div class="lg:col-span-4">
+        <div class="p-6 rounded-2xl bg-white/85 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 glass-card shadow-xl space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-500">Summary Statistics</span>
+            <span class="font-mono text-xs text-indigo-600 dark:text-emerald-400">n = 2026</span>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+              <div class="font-mono text-xs text-slate-500">IIT JAM Stats</div>
+              <div class="text-2xl font-bold mt-1 text-indigo-600 dark:text-emerald-400">AIR 50</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Top 1.8% nationwide</div>
             </div>
-        </section>
-
-        <!-- Academic Section -->
-        <section class="section achievements-section">
-            <h2 class="section-title">Academic Milestones</h2>
-            <p class="section-subtitle">Degrees and standing</p>
-            <div class="achievements-list">
-                <div class="achievement-item">
-                    <div class="achievement-year">2025 – Present</div>
-                    <div class="achievement-content">
-                        <h3>MSc Statistics, IIT Kanpur</h3>
-                        <p>Current CGPA: 8.7</p>
-                    </div>
-                </div>
-                <div class="achievement-item">
-                    <div class="achievement-year">2021–24</div>
-                    <div class="achievement-content">
-                        <h3>BSc Mathematics (Honours), Delhi University</h3>
-                        <p>CGPA: 8.0</p>
-                    </div>
-                </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+              <div class="font-mono text-xs text-slate-500">IIT JAM Math</div>
+              <div class="text-2xl font-bold mt-1 text-indigo-600 dark:text-emerald-400">AIR 62</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Among 12,000+</div>
             </div>
-        </section>
-
-        <!-- Social Links Section -->
-        <section class="social-section">
-            <h2 class="section-title">Let's Connect</h2>
-            <p class="section-subtitle">Find me on social platforms</p>
-            <div class="social-links">
-                <a href="https://github.com/MisraKartik" target="_blank" rel="noopener" class="social-btn github">
-                    <i class="material-icons">code</i>
-                    GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/kartik-misra-313235223/" target="_blank" rel="noopener" class="social-btn linkedin">
-                    <i class="material-icons">business_center</i>
-                    LinkedIn
-                </a>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+              <div class="font-mono text-xs text-slate-500">M.Sc. CPI</div>
+              <div class="text-2xl font-bold mt-1">8.86</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">IIT Kanpur</div>
             </div>
-            <p class="social-note">Feel free to reach out for collaborations or just a friendly chat!</p>
-            <p class="colophon">Kartik Misra · Updated <span id="footer-date"></span></p>
-        </section>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+              <div class="font-mono text-xs text-slate-500">Class XII</div>
+              <div class="text-2xl font-bold mt-1">98.75%</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">ISC Board</div>
+            </div>
+          </div>
+          <p class="font-mono text-[11px] text-slate-500 leading-relaxed">
+            // Background simulation: 2D Wiener process particles with mouse-field drift. Move cursor to perturb trajectories.
+          </p>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <script src="/site.js"></script>
+  <!-- Academic Journey Timeline -->
+  <section id="journey" class="py-24 border-t border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-2xl mb-14">
+        <span class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-emerald-400">01 // Trajectory</span>
+        <h2 class="text-3xl font-bold mt-2">Academic Journey</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">Click any stage to inspect key coursework and quantitative focus areas.</p>
+      </div>
+
+      <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-8">
+        
+        <!-- Item 1 -->
+        <div class="relative pl-8 group">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 dark:bg-emerald-400 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+          <div onclick="toggleDetails('edu-1')" class="cursor-pointer p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-emerald-400/60 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs text-indigo-600 dark:text-emerald-400">2025 – Present</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">CPI: 8.86 / 10</span>
+            </div>
+            <h3 class="text-xl font-semibold mt-1">M.Sc. in Statistics</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Department of Statistics and Data Science, Indian Institute of Technology (IIT) Kanpur</p>
+            <div id="edu-1" class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">
+              <p class="font-medium mb-2 text-slate-800 dark:text-slate-200">Core Graduate Coursework:</p>
+              <div class="flex flex-wrap gap-2 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Probability Theory</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Statistical Inference</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Time Series Analysis</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Generalized Linear Models</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Nonlinear Regression</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Statistical Decision Theory</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Design of Experiments</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Foundations of Financial Risk</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="relative pl-8 group">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+          <div onclick="toggleDetails('edu-2')" class="cursor-pointer p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-emerald-400/60 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs text-slate-500">2021 – 2024</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">CPI: 7.973 / 10</span>
+            </div>
+            <h3 class="text-xl font-semibold mt-1">B.Sc. (Hons.) in Mathematics</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">University of Delhi, New Delhi</p>
+            <div id="edu-2" class="hidden mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">
+              <p class="font-medium mb-2 text-slate-800 dark:text-slate-200">Foundational Coursework:</p>
+              <div class="flex flex-wrap gap-2 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Real & Complex Analysis</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Linear Algebra</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Differential Equations</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Numerical Methods</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Metric Spaces</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="relative pl-8 group">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+          <div onclick="toggleDetails('edu-3')" class="cursor-pointer p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-emerald-400/60 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs text-slate-500">2019 – 2021</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ISC: 98.75% | ICSE: 96.33%</span>
+            </div>
+            <h3 class="text-xl font-semibold mt-1">Higher Secondary & Secondary Education</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Dr. V.S.E.C., Kanpur</p>
+            <div id="edu-3" class="hidden mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">
+              Completed ISC (Class XII) with 98.75% and ICSE (Class X) with 96.33%, focusing on Mathematics, Physics, and Computer Science.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Quantitative Projects -->
+  <section id="projects" class="py-24 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-emerald-400">02 // Empirical Work</span>
+          <h2 class="text-3xl font-bold mt-2">Selected Projects</h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2 font-mono text-xs" id="filterButtons">
+          <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg bg-indigo-600 text-white dark:bg-emerald-400 dark:text-slate-950 font-medium transition">All (6)</button>
+          <button data-filter="risk" class="filter-btn px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">Risk & ML</button>
+          <button data-filter="econometrics" class="filter-btn px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">Time Series & Regression</button>
+          <button data-filter="software" class="filter-btn px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">R Packages & RAG</button>
+        </div>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid">
+        
+        <!-- Project 1 -->
+        <article data-category="risk" class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-indigo-600 dark:text-emerald-400 mb-3">
+              <span>RISK MODELING</span>
+              <span>CALIBRATED ML</span>
+            </div>
+            <h3 class="text-lg font-bold">Nifty 50 Market Crash Alert System</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              End-to-end pipeline forecasting 21-day market drawdown probabilities (&gt;5%, &gt;8%, &gt;10%) using CatBoost, LightGBM, XGBoost, and Platt scaling calibration.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-slate-500">Optuna • Streamlit</span>
+            <a href="https://github.com/MisraKartik" target="_blank" class="font-mono text-xs font-medium text-indigo-600 dark:text-emerald-400 hover:underline">Code ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article data-category="econometrics" class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-indigo-600 dark:text-emerald-400 mb-3">
+              <span>TIME SERIES</span>
+              <span>MAPE &lt; 1%</span>
+            </div>
+            <h3 class="text-lg font-bold">CPI Household Budget Forecaster</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              6-month multi-category expenditure projections using BLS API data, benchmarking SARIMA (Hyndman–Khandakar), SVR, and Ridge regression with cyclical lag features.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-slate-500">Statsmodels • Python</span>
+            <a href="https://github.com/MisraKartik" target="_blank" class="font-mono text-xs font-medium text-indigo-600 dark:text-emerald-400 hover:underline">Code ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article data-category="software" class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-indigo-600 dark:text-emerald-400 mb-3">
+              <span>R PACKAGE</span>
+              <span>SHINY GUI</span>
+            </div>
+            <h3 class="text-lg font-bold">knnFill: Image Inpainting Library</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Custom R package featuring inverse-distance-weighted k-Nearest Neighbors image reconstruction and k-means dominant color palette extraction.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-slate-500">R • Rcpp • Shiny</span>
+            <a href="https://github.com/MisraKartik" target="_blank" class="font-mono text-xs font-medium text-indigo-600 dark:text-emerald-400 hover:underline">Code ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article data-category="risk" class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-indigo-600 dark:text-emerald-400 mb-3">
+              <span>CREDIT RISK</span>
+              <span>ROC-AUC: 0.763</span>
+            </div>
+            <h3 class="text-lg font-bold">Credit Card Default Risk Pipeline</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Gradient boosted decision tree ensembles with domain-specific behavioral utilization ratios and delinquency trend engineering.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-slate-500">LightGBM • Scikit-Learn</span>
+            <a href="https://github.com/MisraKartik" target="_blank" class="font-mono text-xs font-medium text-indigo-600 dark:text-emerald-400 hover:underline">Code ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article data-category="econometrics" class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-indigo-600 dark:text-emerald-400 mb-3">
+              <span>ECONOMETRICS</span>
+              <span>R² ≈ 0.88</span>
+            </div>
+            <h3 class="text-lg font-bold">Diagnostic Regression Framework</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Comparative modeling across OLS, Ridge, Lasso, Elastic Net, and Quantile Regression with full RESET, VIF, White, Breusch–Pagan, and Jarque–Bera diagnostics.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-slate-500">R • Python • LaTeX</span>
+            <a href="https://github.com/MisraKartik" target="_blank" class="font-mono text-xs font-medium text-indigo-600 dark:text-emerald-400 hover:underline">Code ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article data-category="software" class="project-card p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs text-indigo-600 dark:text-emerald-400 mb-3">
+              <span>VECTOR SEARCH</span>
+              <span>7,000+ DOCS</span>
+            </div>
+            <h3 class="text-lg font-bold">Movie-RAG Retrieval System</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Metadata-aware self-querying RAG engine built over 7,000 TMDB entries using local embeddings and dual ChromaDB / Qdrant vector backends.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-slate-500">LangChain • Qdrant</span>
+            <a href="https://github.com/MisraKartik" target="_blank" class="font-mono text-xs font-medium text-indigo-600 dark:text-emerald-400 hover:underline">Code ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Honors & Achievements -->
+  <section id="achievements" class="py-24 border-t border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-emerald-400">03 // Recognition</span>
+        <h2 class="text-3xl font-bold mt-2">Honors & Achievements</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="font-mono text-xs text-indigo-600 dark:text-emerald-400">IIT KANPUR</div>
+          <h3 class="font-semibold text-base mt-1">Academic Excellence Award</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Awarded by the Department of Statistics and Data Science for academic distinction.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="font-mono text-xs text-indigo-600 dark:text-emerald-400">NATIONAL EXAM • 2025</div>
+          <h3 class="font-semibold text-base mt-1">AIR 50 — IIT JAM Statistics</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Ranked 50th nationwide among 2,800+ candidates in Mathematical Statistics.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="font-mono text-xs text-indigo-600 dark:text-emerald-400">NATIONAL EXAM • 2025</div>
+          <h3 class="font-semibold text-base mt-1">AIR 62 — IIT JAM Mathematics</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Ranked 62nd nationwide among 12,000+ candidates in Mathematics.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="font-mono text-xs text-indigo-600 dark:text-emerald-400">GOVT. OF INDIA</div>
+          <h3 class="font-semibold text-base mt-1">INSPIRE Scholarship</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Merit fellowship awarded by the Ministry of Science and Technology.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="font-mono text-xs text-indigo-600 dark:text-emerald-400">UNIVERSITY OF DELHI • 2024</div>
+          <h3 class="font-semibold text-base mt-1">3rd Place — Annual Math Competition</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Podium finish at Ramjas College's flagship undergraduate mathematics contest.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="font-mono text-xs text-indigo-600 dark:text-emerald-400">CREDENTIAL</div>
+          <h3 class="font-semibold text-base mt-1">IBM Certified Data Analyst</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Verified proficiency in statistical analysis, SQL querying, and data visualization.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Stack -->
+  <section id="stack" class="py-20 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-6">
+      <span class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-emerald-400">04 // Tooling</span>
+      <h2 class="text-3xl font-bold mt-2 mb-8">Technical Stack</h2>
+      <div class="grid md:grid-cols-3 gap-6 font-mono text-xs">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="text-sm font-sans font-semibold mb-3">Statistical & Scientific Computing</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">R (tidyverse, ggplot2, shiny, Rcpp, stats), Python (NumPy, Pandas, SciPy, Statsmodels), LaTeX</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="text-sm font-sans font-semibold mb-3">Machine Learning & Retrieval</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Scikit-Learn, LightGBM, XGBoost, CatBoost, Optuna, LangChain, ChromaDB, Qdrant</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="text-sm font-sans font-semibold mb-3">Databases & Workflow</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">PostgreSQL, MySQL, SQLite, DuckDB, Git / GitHub, Linux / macOS CLI</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-mono text-xs">© 2026 Kartik Misra • Hosted on GitHub Pages</div>
+      <div class="flex items-center gap-6 font-mono text-xs">
+        <a href="https://github.com/MisraKartik" target="_blank" class="hover:text-indigo-600 dark:hover:text-emerald-400">GitHub</a>
+        <a href="notes.html" class="hover:text-indigo-600 dark:hover:text-emerald-400">Notes Vault</a>
+        <a href="#" class="hover:text-indigo-600 dark:hover:text-emerald-400">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // 1. Prior / Posterior Theme Toggle
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const themeDot = document.getElementById('themeDot');
+
+    function setTheme(isDark) {
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        themeLabel.textContent = 'Mode: Posterior';
+        themeDot.classList.replace('bg-amber-500', 'bg-emerald-400');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        htmlEl.classList.remove('dark');
+        themeLabel.textContent = 'Mode: Prior';
+        themeDot.classList.replace('bg-emerald-400', 'bg-amber-500');
+        localStorage.setItem('theme', 'light');
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme');
+    setTheme(savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches));
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(!htmlEl.classList.contains('dark'));
+    });
+
+    // 2. Academic Timeline Accordion
+    function toggleDetails(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+
+    // 3. Project Domain Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white', 'dark:bg-emerald-400', 'dark:text-slate-950');
+          b.classList.add('bg-white', 'dark:bg-slate-900');
+        });
+        btn.classList.remove('bg-white', 'dark:bg-slate-900');
+        btn.classList.add('bg-indigo-600', 'text-white', 'dark:bg-emerald-400', 'dark:text-slate-950');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. Interactive 2D Stochastic Particle / Random Walk Canvas
+    const canvas = document.getElementById('stochasticCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouse = { x: null, y: null };
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+
+    class StochasticParticle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.6;
+        this.vy = (Math.random() - 0.5) * 0.6;
+        this.radius = Math.random() * 2 + 1;
+      }
+      update() {
+        // Brownian diffusion step
+        this.vx += (Math.random() - 0.5) * 0.15;
+        this.vy += (Math.random() - 0.5) * 0.15;
+
+        // Damping
+        this.vx *= 0.96;
+        this.vy *= 0.96;
+
+        // Subtle drift toward/around mouse
+        if (mouse.x !== null && mouse.y !== null) {
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 180 && dist > 1) {
+            this.vx += (dx / dist) * 0.04;
+            this.vy += (dy / dist) * 0.04;
+          }
+        }
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.y < 0) this.y = canvas.height;
+        if (this.y > canvas.height) this.y = 0;
+      }
+    }
+
+    for (let i = 0; i < 65; i++) {
+      particles.push(new StochasticParticle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = htmlEl.classList.contains('dark');
+      const nodeColor = isDark ? 'rgba(52, 211, 153, 0.55)' : 'rgba(79, 70, 229, 0.45)';
+      const lineColor = isDark ? '52, 211, 153' : '79, 70, 229';
+
+      particles.forEach((p, i) => {
+        p.update();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = nodeColor;
+        ctx.fill();
+
+        // Connect nearby nodes (stochastic graph edges)
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 125) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(${lineColor}, ${0.18 * (1 - dist / 125)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
 </body>
 </html>
