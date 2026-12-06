@@ -70,5 +70,28 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "supervised-machine-learning",
+    "title": "Supervised Machine Learning",
+    "code": "DOM-02",
+    "description": "1 topic collection(s) under Supervised Machine Learning.",
+    "topics": [
+      {
+        "slug": "linear-regression",
+        "title": "Linear Regression",
+        "code": "TOP-2.1",
+        "description": "1 uploaded PDF note(s) in Linear Regression.",
+        "pdfs": [
+          {
+            "title": "01 Assumptions",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/Supervised Machine Learning/Linear Regression/01-assumptions.pdf",
+            "summary": "Lecture notes & proofs \u2014 Linear Regression."
+          }
+        ]
+      }
+    ]
   }
 ]
