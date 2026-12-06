@@ -67,7 +67,7 @@
             "title": "01. Analytical Window Functions & Frame Semantics",
             "date": "2026-06",
             "pages": "11 pp.",
-            "file": "notes/sql/window-functions/analytic-queries-guide.pdf",
+            "file": "notes/SQL/Foundatio/5c2a31f8-0d4d-4b0c-a269-5fe1bebefc50_Foundation.pdf",
             "summary": "Deep dive into LEAD/LAG, NTILE, moving averages, and gap-and-island patterns."
           }
         ]
