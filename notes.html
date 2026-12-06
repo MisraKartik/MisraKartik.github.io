@@ -8,12 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Marked.js for Markdown + KaTeX for LaTeX Math -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -40,27 +34,13 @@
     .hairline-b { border-bottom: 1px solid #DCDAD3; }
     .hairline-t { border-top: 1px solid #DCDAD3; }
     .hairline-r { border-right: 1px solid #DCDAD3; }
-    
-    /* Editorial Typography for Rendered Markdown Notes */
-    .prose-editorial h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.02em; }
-    .prose-editorial h2 { font-size: 1.35rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid #DCDAD3; }
-    .prose-editorial h3 { font-size: 1.1rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-    .prose-editorial p { margin-bottom: 1rem; line-height: 1.75; color: #222220; }
-    .prose-editorial ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
-    .prose-editorial ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
-    .prose-editorial li { margin-bottom: 0.4rem; line-height: 1.7; }
-    .prose-editorial blockquote { border-left: 2px solid #E84A27; padding-left: 1rem; font-style: italic; color: #555450; margin: 1.25rem 0; background: #EFECE4; padding: 0.75rem 1rem; }
-    .prose-editorial pre { background: #111111; color: #F6F5F0; padding: 1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; margin: 1.25rem 0; }
-    .prose-editorial code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; background: #EAE7DE; padding: 0.15rem 0.35rem; }
-    .prose-editorial pre code { background: transparent; padding: 0; }
-    .prose-editorial table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.9rem; }
-    .prose-editorial th, .prose-editorial td { border: 1px solid #DCDAD3; padding: 0.6rem 0.8rem; text-align: left; }
-    .prose-editorial th { background: #EFECE4; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-transform: uppercase; }
+    .row-hover { transition: background-color 0.2s ease; }
+    .row-hover:hover { background-color: #EFECE4; }
   </style>
 </head>
 <body class="antialiased selection:bg-accent selection:text-white min-h-screen flex flex-col">
 
-  <!-- Top Navigation (Matches index.html) -->
+  <!-- Top Navigation -->
   <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md hairline-b">
     <div class="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 group">
@@ -70,208 +50,367 @@
       </a>
 
       <nav class="flex items-center gap-6 text-xs font-mono uppercase tracking-wider">
-        <a href="index.html" class="text-muted hover:text-ink transition">← Back to Portfolio</a>
+        <a href="index.html" class="text-muted hover:text-ink transition">← Portfolio</a>
         <a href="https://github.com/MisraKartik" target="_blank" class="text-muted hover:text-ink transition">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
-  <!-- Vault Header & Search Controls -->
-  <section class="max-w-7xl w-full mx-auto px-6 md:px-12 py-12 hairline-b">
-    <div class="grid lg:grid-cols-12 gap-8 items-end">
-      <div class="lg:col-span-7">
-        <span class="font-mono text-xs uppercase tracking-widest text-accent">Archive & Monographs</span>
-        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight mt-2">
-          Statistical <span class="font-serif italic font-normal text-5xl sm:text-6xl text-accent">lecture</span> notes & proofs.
-        </h1>
-      </div>
+  <!-- Dynamic Breadcrumb & Search Bar -->
+  <section class="max-w-7xl w-full mx-auto px-6 md:px-12 py-8 hairline-b">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <!-- Breadcrumb Trail -->
+      <nav id="breadcrumbs" class="font-mono text-xs uppercase tracking-wider flex flex-wrap items-center gap-2 text-muted">
+        <a href="#" class="text-ink hover:text-accent">Notes Vault</a>
+      </nav>
 
-      <div class="lg:col-span-5 flex flex-col sm:flex-row gap-3">
+      <!-- Global Quick Search -->
+      <div class="w-full md:w-80">
         <input 
           type="text" 
-          id="searchInput" 
-          placeholder="Search theorems, topics, courses..." 
-          class="w-full px-4 py-2.5 bg-paper border border-line focus:border-ink focus:outline-none font-mono text-xs"
+          id="globalSearch" 
+          placeholder="Search all PDFs & topics..." 
+          class="w-full px-3.5 py-2 bg-paper border border-line focus:border-ink focus:outline-none font-mono text-xs"
         />
-        <select id="courseFilter" class="px-3 py-2.5 bg-paper border border-line focus:border-ink focus:outline-none font-mono text-xs">
-          <option value="all">All Subjects</option>
-        </select>
       </div>
+    </div>
+
+    <!-- Page Title Header -->
+    <div class="mt-8">
+      <span id="pageEyebrow" class="font-mono text-xs uppercase tracking-widest text-accent">Knowledge Architecture</span>
+      <h1 id="pageTitle" class="text-4xl sm:text-5xl font-semibold tracking-tight mt-2">
+        Statistical <span class="font-serif italic font-normal text-5xl sm:text-6xl text-accent">monographs</span> & study notes.
+      </h1>
+      <p id="pageSubtitle" class="mt-3 text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
+        Select a subject domain below to explore topic-level derivations, theorem proofs, and annotated PDF lecture notes.
+      </p>
     </div>
   </section>
 
-  <!-- Split-Pane Workspace: Index List (Left) + Live Reader (Right) -->
-  <main class="max-w-7xl w-full mx-auto px-6 md:px-12 flex-1 grid lg:grid-cols-12">
-    
-    <!-- Left Column: Note Index -->
-    <aside class="lg:col-span-4 lg:hairline-r py-8 lg:pr-6 space-y-2" id="notesList">
-      <div class="font-mono text-xs text-muted">Loading index...</div>
-    </aside>
-
-    <!-- Right Column: Document Reader -->
-    <section class="lg:col-span-8 py-8 lg:pl-10 flex flex-col">
-      <!-- Reader Toolbar -->
-      <div id="readerHeader" class="pb-5 mb-6 hairline-b flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span id="activeMeta" class="font-mono text-xs uppercase tracking-wider text-accent">Select a note</span>
-          <h2 id="activeTitle" class="text-2xl font-semibold mt-1">Welcome to the Notes Vault</h2>
-        </div>
-        <a id="downloadBtn" href="#" target="_blank" class="hidden font-mono text-xs px-3.5 py-2 border border-ink hover:bg-ink hover:text-paper transition">
-          Open Raw File ↗
-        </a>
-      </div>
-
-      <!-- Content Container (Markdown or PDF) -->
-      <div id="readerBody" class="flex-1">
-        <div class="p-8 border border-line bg-[#EFECE4]/50 text-sm text-muted leading-relaxed">
-          Select any monograph from the index on the left to render typeset LaTeX equations, code snippets, or compiled PDF lecture notes directly in this workspace.
-        </div>
-      </div>
-    </section>
-
+  <!-- Main Dynamic Content Container -->
+  <main id="vaultContainer" class="max-w-7xl w-full mx-auto px-6 md:px-12 flex-1">
+    <!-- Rendered dynamically based on URL hash -->
   </main>
 
-  <footer class="max-w-7xl w-full mx-auto px-6 md:px-12 py-8 hairline-t font-mono text-xs text-muted flex justify-between">
-    <span>© 2026 Kartik Misra</span>
-    <span>Rendered with KaTeX & Marked</span>
+  <footer class="max-w-7xl w-full mx-auto px-6 md:px-12 py-8 hairline-t font-mono text-xs text-muted flex flex-col sm:flex-row justify-between gap-4">
+    <span>© 2026 Kartik Misra — Structured Statistical Archive</span>
+    <a href="#" class="hover:text-ink transition">All Domains ↑</a>
   </footer>
 
   <script>
-    // Built-in fallback sample notes so the page works immediately even before you add notes/notes-index.json
-    const FALLBACK_NOTES = [
+    // Built-in starter dataset (automatically overridden if notes/vault.json exists in your repo)
+    const STARTER_VAULT = [
       {
-        id: "sample-asymptotics",
-        title: "Asymptotic Properties of Maximum Likelihood Estimators",
-        course: "Statistical Inference",
-        date: "2026-11",
-        type: "inline-md",
-        summary: "Consistency, Cramér-Rao lower bound, Fisher information, and asymptotic normality of the MLE.",
-        content: `### 1. Regularity & Consistency\n\nLet $X_1, \\dots, X_n \\stackrel{\\text{i.i.d.}}{\\sim} f(x; \\theta)$ where $\\theta \\in \\Theta \\subseteq \\mathbb{R}^k$. Under standard Wald regularity conditions, the Maximum Likelihood Estimator $\\hat{\\theta}_n$ satisfies:\n\n$$\\hat{\\theta}_n \\xrightarrow{P} \\theta_0 \\quad \\text{as } n \\to \\infty$$\n\n### 2. Asymptotic Normality\n\nExpanding the score function $U(\\theta) = \\nabla_\\theta \\ell(\\theta)$ around the true parameter $\\theta_0$ yields:\n\n$$\\sqrt{n}(\\hat{\\theta}_n - \\theta_0) \\xrightarrow{d} \\mathcal{N}\\left(0, \\mathcal{I}(\\theta_0)^{-1}\\right)$$\n\nwhere $\\mathcal{I}(\\theta_0) = \\mathbb{E}_{\\theta_0}\\left[ -\\frac{\\partial^2}{\\partial \\theta \\partial \\theta^\\top} \\log f(X; \\theta_0) \\right]$ is the **Fisher Information Matrix**.\n\n> **Remark:** Because $\\hat{\\theta}_n$ achieves the Cramér–Rao lower bound asymptotically, it is Best Asymptotically Normal (BAN).\n\n\`\`\`r\n# Newton-Raphson step for 1D MLE\nnr_step <- function(theta, score, hessian) {\n  theta - score(theta) / hessian(theta)\n}\n\`\`\``
+        slug: "supervised-ml",
+        title: "Supervised Machine Learning",
+        code: "DOM-01",
+        description: "Parametric and non-parametric predictive modeling, loss functions, regularization, and ensemble methods.",
+        topics: [
+          {
+            slug: "linear-regression",
+            title: "Linear Regression & Diagnostics",
+            code: "TOP-1.1",
+            description: "Projection geometry, Gauss-Markov theorem, influence diagnostics (Cook's D, DFFITS), and shrinkage estimators.",
+            pdfs: [
+              {
+                title: "01. Geometry of OLS & Orthogonal Projections",
+                date: "2026-10",
+                pages: "14 pp.",
+                file: "notes/supervised-ml/linear-regression/01-ols-geometry-projections.pdf",
+                summary: "Hat matrix properties, Cochran's theorem, and geometric interpretation of R-squared."
+              },
+              {
+                title: "02. Residual Diagnostics, Leverage & Outliers",
+                date: "2026-10",
+                pages: "18 pp.",
+                file: "notes/supervised-ml/linear-regression/02-gauss-markov-residuals.pdf",
+                summary: "Studentized residuals, Cook's distance, VIF multicollinearity, and heteroskedasticity tests."
+              },
+              {
+                title: "03. Ridge, Lasso & Elastic Net Regularization",
+                date: "2026-11",
+                pages: "12 pp.",
+                file: "notes/supervised-ml/linear-regression/03-ridge-lasso-shrinkage.pdf",
+                summary: "Bias-variance tradeoff, L1 subgradient geometry, and coordinate descent."
+              }
+            ]
+          },
+          {
+            slug: "gradient-boosting",
+            title: "Gradient Boosted Decision Trees",
+            code: "TOP-1.2",
+            description: "Functional gradient descent, second-order Taylor approximations (XGBoost), and leaf-wise splitting.",
+            pdfs: [
+              {
+                title: "01. Functional Gradient Descent & XGBoost Objective",
+                date: "2026-10",
+                pages: "16 pp.",
+                file: "notes/supervised-ml/gradient-boosting/gbdt-math-derivation.pdf",
+                summary: "Derivation of optimal leaf weights and split gain criteria under regularized loss."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        slug: "sql",
+        title: "SQL & Analytical Querying",
+        code: "DOM-02",
+        description: "Relational algebra, window frames, CTE recursion, and query execution plans in PostgreSQL and DuckDB.",
+        topics: [
+          {
+            slug: "window-functions",
+            title: "Window Functions & Frame Clauses",
+            code: "TOP-2.1",
+            description: "PARTITION BY, ROWS vs RANGE frames, running aggregates, and cohort retention queries.",
+            pdfs: [
+              {
+                title: "01. Analytical Window Functions & Frame Semantics",
+                date: "2026-06",
+                pages: "11 pp.",
+                file: "notes/sql/window-functions/analytic-queries-guide.pdf",
+                summary: "Deep dive into LEAD/LAG, NTILE, moving averages, and gap-and-island patterns."
+              }
+            ]
+          }
+        ]
       }
     ];
 
-    let allNotes = [];
-    let activeId = null;
+    let vaultData = [];
+    let activePdfIndex = 0;
 
-    const notesListEl = document.getElementById('notesList');
-    const searchInput = document.getElementById('searchInput');
-    const courseFilter = document.getElementById('courseFilter');
-    const activeMeta = document.getElementById('activeMeta');
-    const activeTitle = document.getElementById('activeTitle');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const readerBody = document.getElementById('readerBody');
+    const container = document.getElementById('vaultContainer');
+    const breadcrumbsEl = document.getElementById('breadcrumbs');
+    const pageEyebrow = document.getElementById('pageEyebrow');
+    const pageTitle = document.getElementById('pageTitle');
+    const pageSubtitle = document.getElementById('pageSubtitle');
+    const searchInput = document.getElementById('globalSearch');
 
-    async function initNotes() {
+    async function loadVaultData() {
       try {
-        const res = await fetch('notes/notes-index.json');
-        if (!res.ok) throw new Error('No external index yet');
-        allNotes = await res.json();
+        const res = await fetch('notes/vault.json');
+        if (!res.ok) throw new Error('Using starter data');
+        vaultData = await res.json();
       } catch (e) {
-        allNotes = FALLBACK_NOTES;
+        vaultData = STARTER_VAULT;
       }
-
-      // Populate Subject Dropdown
-      const courses = [...new Set(allNotes.map(n => n.course))];
-      courses.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c;
-        opt.textContent = c;
-        courseFilter.appendChild(opt);
-      });
-
-      renderSidebar();
-      if (allNotes.length > 0) loadNote(allNotes[0]);
+      route();
     }
 
-    function renderSidebar() {
-      const q = searchInput.value.toLowerCase();
-      const selectedCourse = courseFilter.value;
+    // URL Hash Router: #domainSlug  OR  #domainSlug/topicSlug
+    function route() {
+      const hash = window.location.hash.replace('#', '').trim();
+      const searchQuery = searchInput.value.trim().toLowerCase();
 
-      const filtered = allNotes.filter(n => {
-        const matchesCourse = selectedCourse === 'all' || n.course === selectedCourse;
-        const matchesText = n.title.toLowerCase().includes(q) || 
-                            n.summary.toLowerCase().includes(q) || 
-                            n.course.toLowerCase().includes(q);
-        return matchesCourse && matchesText;
-      });
-
-      notesListEl.innerHTML = '';
-      if (filtered.length === 0) {
-        notesListEl.innerHTML = '<div class="font-mono text-xs text-muted py-4">No matching notes found.</div>';
+      if (searchQuery.length > 0) {
+        renderSearchResults(searchQuery);
         return;
       }
 
-      filtered.forEach(note => {
-        const isSelected = note.id === activeId;
-        const btn = document.createElement('button');
-        btn.className = `w-full text-left p-4 border transition cursor-pointer ${
-          isSelected 
-            ? 'border-ink bg-[#EFECE4]' 
-            : 'border-line bg-paper hover:border-ink/50'
-        }`;
-        btn.innerHTML = `
-          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider mb-1">
-            <span class="text-accent">${note.course}</span>
-            <span class="text-muted">${note.type === 'pdf' ? 'PDF' : 'MD + LaTeX'} • ${note.date}</span>
-          </div>
-          <div class="font-semibold text-sm leading-snug">${note.title}</div>
-          <p class="text-xs text-muted mt-1.5 line-clamp-2">${note.summary}</p>
-        `;
-        btn.onclick = () => loadNote(note);
-        notesListEl.appendChild(btn);
-      });
-    }
-
-    async function loadNote(note) {
-      activeId = note.id;
-      renderSidebar();
-
-      activeMeta.textContent = `${note.course} • ${note.date}`;
-      activeTitle.textContent = note.title;
-
-      if (note.file) {
-        downloadBtn.href = note.file;
-        downloadBtn.classList.remove('hidden');
-      } else {
-        downloadBtn.classList.add('hidden');
-      }
-
-      if (note.type === 'pdf') {
-        readerBody.innerHTML = `
-          <div class="w-full h-[75vh] border border-line bg-white">
-            <iframe src="${note.file}" class="w-full h-full" title="${note.title}"></iframe>
-          </div>
-        `;
+      if (!hash) {
+        renderDomainsView();
         return;
       }
 
-      // Markdown Mode (either fetched from file or inline fallback)
-      let mdText = note.content || '';
-      if (note.file && !note.content) {
-        readerBody.innerHTML = '<div class="font-mono text-xs text-muted">Loading document...</div>';
-        try {
-          const res = await fetch(note.file);
-          mdText = await res.text();
-        } catch (err) {
-          mdText = '> **Error:** Could not load Markdown file. Check the path in `notes/notes-index.json`.';
-        }
+      const parts = hash.split('/');
+      const domain = vaultData.find(d => d.slug === parts[0]);
+      if (!domain) {
+        renderDomainsView();
+        return;
       }
 
-      readerBody.innerHTML = `<article class="prose-editorial">${marked.parse(mdText)}</article>`;
+      if (parts.length === 1) {
+        renderTopicsView(domain);
+        return;
+      }
 
-      // Render LaTeX Math via KaTeX
-      renderMathInElement(readerBody, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
-        ],
-        throwOnError: false
-      });
+      const topic = domain.topics.find(t => t.slug === parts[1]);
+      if (!topic) {
+        renderTopicsView(domain);
+        return;
+      }
+
+      renderTopicPdfViewer(domain, topic);
     }
 
-    searchInput.addEventListener('input', renderSidebar);
-    courseFilter.addEventListener('change', renderSidebar);
-    initNotes();
+    // LEVEL 1: All Domains (e.g., Supervised ML, SQL)
+    function renderDomainsView() {
+      breadcrumbsEl.innerHTML = `<span class="text-ink">Notes Vault</span>`;
+      pageEyebrow.textContent = `01 // Subject Domains (${vaultData.length})`;
+      pageTitle.innerHTML = `Statistical <span class="font-serif italic font-normal text-5xl sm:text-6xl text-accent">monographs</span> & study notes.`;
+      pageSubtitle.textContent = `Select a subject domain below to browse topic-level derivations, theorem proofs, and annotated PDF notes.`;
+
+      let html = `<div class="py-12 grid md:grid-cols-2 gap-6">`;
+      vaultData.forEach(domain => {
+        const totalPdfs = domain.topics.reduce((acc, t) => acc + t.pdfs.length, 0);
+        html += `
+          <a href="#${domain.slug}" class="group p-8 border border-line bg-paper hover:border-ink row-hover flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-muted mb-4">
+                <span class="text-accent">${domain.code}</span>
+                <span>${domain.topics.length} Topics • ${totalPdfs} PDFs</span>
+              </div>
+              <h2 class="text-2xl font-semibold group-hover:text-accent transition-colors">${domain.title}</h2>
+              <p class="text-sm text-muted mt-3 leading-relaxed">${domain.description}</p>
+            </div>
+            <div class="mt-8 pt-4 hairline-t flex items-center justify-between font-mono text-xs">
+              <span class="text-muted">Explore Topics</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    // LEVEL 2: Topics inside a Domain (e.g., Linear Regression inside Supervised ML)
+    function renderTopicsView(domain) {
+      breadcrumbsEl.innerHTML = `
+        <a href="#" class="hover:text-ink">Notes Vault</a>
+        <span>/</span>
+        <span class="text-ink">${domain.title}</span>
+      `;
+      pageEyebrow.textContent = `${domain.code} // ${domain.topics.length} Topics`;
+      pageTitle.textContent = domain.title;
+      pageSubtitle.textContent = domain.description;
+
+      let html = `<div class="py-10 hairline-t my-8">`;
+      domain.topics.forEach((topic, idx) => {
+        html += `
+          <a href="#${domain.slug}/${topic.slug}" onclick="activePdfIndex=0" class="group hairline-b py-7 px-4 row-hover grid md:grid-cols-12 gap-4 items-baseline block">
+            <div class="md:col-span-2 font-mono text-xs text-accent">${topic.code}</div>
+            <div class="md:col-span-4">
+              <h3 class="text-xl font-semibold group-hover:text-accent transition-colors">${topic.title}</h3>
+            </div>
+            <div class="md:col-span-4 text-sm text-muted leading-relaxed">${topic.description}</div>
+            <div class="md:col-span-2 md:text-right font-mono text-xs">
+              <span class="px-2.5 py-1 border border-line bg-paper group-hover:border-ink">${topic.pdfs.length} PDF${topic.pdfs.length > 1 ? 's' : ''} →</span>
+            </div>
+          </a>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    // LEVEL 3: Multiple PDFs inside a Topic (e.g., Linear Regression PDFs + Split Viewer)
+    function renderTopicPdfViewer(domain, topic) {
+      breadcrumbsEl.innerHTML = `
+        <a href="#" class="hover:text-ink">Notes Vault</a>
+        <span>/</span>
+        <a href="#${domain.slug}" class="hover:text-ink">${domain.title}</a>
+        <span>/</span>
+        <span class="text-ink">${topic.title}</span>
+      `;
+      pageEyebrow.textContent = `${topic.code} // ${topic.pdfs.length} PDF Documents`;
+      pageTitle.textContent = topic.title;
+      pageSubtitle.textContent = topic.description;
+
+      if (!topic.pdfs || topic.pdfs.length === 0) {
+        container.innerHTML = `<div class="py-16 font-mono text-xs text-muted">No PDFs uploaded to this topic yet.</div>`;
+        return;
+      }
+
+      if (activePdfIndex >= topic.pdfs.length) activePdfIndex = 0;
+      const currentPdf = topic.pdfs[activePdfIndex];
+
+      let pdfListHtml = topic.pdfs.map((pdf, index) => {
+        const isSelected = index === activePdfIndex;
+        return `
+          <button onclick="selectPdf(${index})" class="w-full text-left p-4 border transition cursor-pointer ${
+            isSelected ? 'border-ink bg-[#EFECE4]' : 'border-line bg-paper hover:border-ink/50'
+          }">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider mb-1">
+              <span class="text-accent">PDF 0${index + 1}</span>
+              <span class="text-muted">${pdf.date} • ${pdf.pages || ''}</span>
+            </div>
+            <div class="font-semibold text-sm leading-snug">${pdf.title}</div>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">${pdf.summary}</p>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="grid lg:grid-cols-12">
+          <!-- Left Sidebar: All PDFs under this Topic -->
+          <aside class="lg:col-span-4 lg:hairline-r py-8 lg:pr-6 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-wider text-muted mb-2">
+              Topic Documents (${topic.pdfs.length})
+            </div>
+            ${pdfListHtml}
+          </aside>
+
+          <!-- Right Pane: Embedded PDF Reader -->
+          <section class="lg:col-span-8 py-8 lg:pl-8 flex flex-col">
+            <div class="pb-4 mb-5 hairline-b flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="font-mono text-xs text-accent uppercase">${currentPdf.date} • ${currentPdf.pages || 'PDF Document'}</span>
+                <h2 class="text-xl font-semibold mt-0.5">${currentPdf.title}</h2>
+              </div>
+              <a href="${currentPdf.file}" target="_blank" download class="font-mono text-xs px-4 py-2 bg-ink text-paper hover:bg-accent transition-colors">
+                Download / Fullscreen ↗
+              </a>
+            </div>
+
+            <div class="w-full h-[78vh] border border-line bg-white">
+              <iframe src="${currentPdf.file}" class="w-full h-full" title="${currentPdf.title}"></iframe>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function selectPdf(index) {
+      activePdfIndex = index;
+      route();
+    }
+
+    // Live Cross-Vault Search across all Domains, Topics & PDFs
+    function renderSearchResults(q) {
+      breadcrumbsEl.innerHTML = `<span class="text-ink">Search Results for "${q}"</span>`;
+      pageEyebrow.textContent = `Global Index Search`;
+      pageTitle.textContent = `Matching Notes`;
+      pageSubtitle.textContent = `Showing all PDFs and topics matching your query across all domains.`;
+
+      let matches = [];
+      vaultData.forEach(domain => {
+        domain.topics.forEach(topic => {
+          topic.pdfs.forEach((pdf, idx) => {
+            const hay = `${domain.title} ${topic.title} ${pdf.title} ${pdf.summary}`.toLowerCase();
+            if (hay.includes(q)) {
+              matches.push({ domain, topic, pdf, idx });
+            }
+          });
+        });
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="py-16 font-mono text-xs text-muted">No matching PDFs found. Clear the search box to return to domains.</div>`;
+        return;
+      }
+
+      let html = `<div class="py-8 hairline-t my-6">`;
+      matches.forEach(m => {
+        html += `
+          <a href="#${m.domain.slug}/${m.topic.slug}" onclick="activePdfIndex=${m.idx}; searchInput.value='';" class="hairline-b py-5 px-4 row-hover flex flex-col sm:flex-row sm:items-center justify-between gap-3 block">
+            <div>
+              <div class="font-mono text-[11px] text-accent uppercase">${m.domain.title} / ${m.topic.title}</div>
+              <div class="font-semibold text-base mt-0.5">${m.pdf.title}</div>
+              <div class="text-xs text-muted mt-1">${m.pdf.summary}</div>
+            </div>
+            <span class="font-mono text-xs underline shrink-0">Open PDF →</span>
+          </a>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    window.addEventListener('hashchange', route);
+    searchInput.addEventListener('input', route);
+    loadVaultData();
   </script>
 </body>
 </html>
