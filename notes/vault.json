@@ -26,6 +26,13 @@
             "summary": "Lecture notes & proofs \u2014 Sql."
           },
           {
+            "title": "03 Outer Join Notes",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/SQL/03-Outer Join Notes.pdf",
+            "summary": "Lecture notes & proofs \u2014 Sql."
+          },
+          {
             "title": "Sql Join Made Easy Notes",
             "date": "2026-12",
             "pages": "PDF",
@@ -37,13 +44,6 @@
             "date": "2026-12",
             "pages": "PDF",
             "file": "notes/SQL/SQL NULL and COALESCE Notes.pdf",
-            "summary": "Lecture notes & proofs \u2014 Sql."
-          },
-          {
-            "title": "Sql Outer Join Notes",
-            "date": "2026-12",
-            "pages": "PDF",
-            "file": "notes/SQL/SQL Outer Join Notes.pdf",
             "summary": "Lecture notes & proofs \u2014 Sql."
           },
           {
