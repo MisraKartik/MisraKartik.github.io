@@ -81,13 +81,27 @@
         "slug": "linear-regression",
         "title": "Linear Regression",
         "code": "TOP-2.1",
-        "description": "2 uploaded PDF note(s) in Linear Regression.",
+        "description": "4 uploaded PDF note(s) in Linear Regression.",
         "pdfs": [
           {
             "title": "01 Assumptions",
             "date": "2026-12",
             "pages": "PDF",
             "file": "notes/Supervised Machine Learning/Linear Regression/01-assumptions.pdf",
+            "summary": "Lecture notes & proofs \u2014 Linear Regression."
+          },
+          {
+            "title": "02 Optimising Regression",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/Supervised Machine Learning/Linear Regression/02-Optimising Regression.pdf",
+            "summary": "Lecture notes & proofs \u2014 Linear Regression."
+          },
+          {
+            "title": "03 Coefficient Of Regression",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/Supervised Machine Learning/Linear Regression/03-Coefficient of Regression.pdf",
             "summary": "Lecture notes & proofs \u2014 Linear Regression."
           },
           {
