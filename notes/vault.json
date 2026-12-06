@@ -52,13 +52,13 @@
     ]
   },
   {
-    "slug": "sql",
-    "title": "SQL & Analytical Querying",
+    "slug": "SQL",
+    "title": "SQL",
     "code": "DOM-02",
     "description": "Relational algebra, window frames, CTE recursion, and query execution plans in PostgreSQL and DuckDB.",
     "topics": [
       {
-        "slug": "window-functions",
+        "slug": "Foundatio",
         "title": "Window Functions & Frame Clauses",
         "code": "TOP-2.1",
         "description": "PARTITION BY, ROWS vs RANGE frames, running aggregates, and cohort retention queries.",
