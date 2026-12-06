@@ -9,13 +9,41 @@
         "slug": "general",
         "title": "Sql \u2014 Core Notes",
         "code": "TOP-1.0",
-        "description": "2 uploaded PDF note(s) in Sql.",
+        "description": "6 uploaded PDF note(s) in Sql.",
         "pdfs": [
           {
             "title": "Sql Foundation Notes",
             "date": "2026-12",
             "pages": "PDF",
             "file": "notes/SQL/SQL Foundation Notes.pdf",
+            "summary": "Lecture notes & proofs \u2014 Sql."
+          },
+          {
+            "title": "Sql Inner Join Notes",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/SQL/SQL Inner Join Notes.pdf",
+            "summary": "Lecture notes & proofs \u2014 Sql."
+          },
+          {
+            "title": "Sql Join Made Easy Notes",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/SQL/SQL JOIN Made Easy Notes.pdf",
+            "summary": "Lecture notes & proofs \u2014 Sql."
+          },
+          {
+            "title": "Sql Null And Coalesce Notes",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/SQL/SQL NULL and COALESCE Notes.pdf",
+            "summary": "Lecture notes & proofs \u2014 Sql."
+          },
+          {
+            "title": "Sql Outer Join Notes",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/SQL/SQL Outer Join Notes.pdf",
             "summary": "Lecture notes & proofs \u2014 Sql."
           },
           {
