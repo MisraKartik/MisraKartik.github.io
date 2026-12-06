@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asymptotic Properties of MLE — Kartik Misra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- LaTeX MathJax Support -->
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="masthead">
+            <a href="/" class="mark">KARTIK MISRA</a>
+            <nav class="masthead-nav">
+                <a href="/">Home</a>
+                <a href="/blog/">Blog</a>
+                <a href="/notes/" class="active">Notes</a>
+            </nav>
+            <div class="issue">NOTE · INFERENCE</div>
+        </header>
+
+        <section class="hero compact">
+            <p class="subtitle">Statistical Inference · 06 Dec 2026</p>
+            <h1>Asymptotic Properties of MLE</h1>
+            <p class="tagline">Consistency and asymptotic normality under standard regularity conditions</p>
+        </section>
+
+        <article class="article-body">
+            <p>Let $X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} f(x; \theta_0)$ where $\theta_0 \in \Theta \subseteq \mathbb{R}^p$. The log-likelihood function is given by:</p>
+
+            $$\ell_n(\theta) = \sum_{i=1}^n \log f(X_i; \theta)$$
+
+            <h2>1. Asymptotic Normality</h2>
+            <p>Under standard Cramér regularity conditions, the maximum likelihood estimator $\hat{\theta}_n$ satisfies:</p>
+
+            $$\sqrt{n}(\hat{\theta}_n - \theta_0) \xrightarrow{d} \mathcal{N}\!\left(0,\, I(\theta_0)^{-1}\right)$$
+
+            <blockquote>
+                Notice that the asymptotic variance achieves the Cramér–Rao lower bound, making the MLE asymptotically efficient among regular estimators.
+            </blockquote>
+
+            <h2>2. Numerical Optimization in Python</h2>
+            <pre><code>import numpy as np
+from scipy.optimize import minimize
+
+def neg_log_lik(theta, data):
+    return -np.sum(log_density(data, theta))
+
+res = minimize(neg_log_lik, x0=init_theta, args=(sample,), method="BFGS")</code></pre>
+
+            <a href="/notes/" class="back-link">&larr; Back to All Notes</a>
+        </article>
+
+        <section class="social-section">
+            <p class="colophon">Kartik Misra · Updated <span id="footer-date"></span></p>
+        </section>
+    </div>
+
+    <script src="/site.js"></script>
+</body>
+</html>
