@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes Vault — Kartik Misra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Marked.js for Markdown + KaTeX for LaTeX Math -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F5F0',
+            ink: '#111111',
+            muted: '#666560',
+            line: '#DCDAD3',
+            accent: '#E84A27',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #F6F5F0; color: #111111; }
+    .hairline-b { border-bottom: 1px solid #DCDAD3; }
+    .hairline-t { border-top: 1px solid #DCDAD3; }
+    .hairline-r { border-right: 1px solid #DCDAD3; }
+    
+    /* Editorial Typography for Rendered Markdown Notes */
+    .prose-editorial h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .prose-editorial h2 { font-size: 1.35rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid #DCDAD3; }
+    .prose-editorial h3 { font-size: 1.1rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .prose-editorial p { margin-bottom: 1rem; line-height: 1.75; color: #222220; }
+    .prose-editorial ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+    .prose-editorial ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
+    .prose-editorial li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .prose-editorial blockquote { border-left: 2px solid #E84A27; padding-left: 1rem; font-style: italic; color: #555450; margin: 1.25rem 0; background: #EFECE4; padding: 0.75rem 1rem; }
+    .prose-editorial pre { background: #111111; color: #F6F5F0; padding: 1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; margin: 1.25rem 0; }
+    .prose-editorial code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; background: #EAE7DE; padding: 0.15rem 0.35rem; }
+    .prose-editorial pre code { background: transparent; padding: 0; }
+    .prose-editorial table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.9rem; }
+    .prose-editorial th, .prose-editorial td { border: 1px solid #DCDAD3; padding: 0.6rem 0.8rem; text-align: left; }
+    .prose-editorial th { background: #EFECE4; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-transform: uppercase; }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white min-h-screen flex flex-col">
+
+  <!-- Top Navigation (Matches index.html) -->
+  <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md hairline-b">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="w-2 h-2 rounded-full bg-accent group-hover:scale-125 transition-transform"></span>
+        <span class="font-sans font-semibold tracking-tight text-sm">Kartik Misra</span>
+        <span class="hidden sm:inline font-mono text-xs text-muted">/ Notes Vault</span>
+      </a>
+
+      <nav class="flex items-center gap-6 text-xs font-mono uppercase tracking-wider">
+        <a href="index.html" class="text-muted hover:text-ink transition">← Back to Portfolio</a>
+        <a href="https://github.com/MisraKartik" target="_blank" class="text-muted hover:text-ink transition">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Vault Header & Search Controls -->
+  <section class="max-w-7xl w-full mx-auto px-6 md:px-12 py-12 hairline-b">
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-7">
+        <span class="font-mono text-xs uppercase tracking-widest text-accent">Archive & Monographs</span>
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight mt-2">
+          Statistical <span class="font-serif italic font-normal text-5xl sm:text-6xl text-accent">lecture</span> notes & proofs.
+        </h1>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col sm:flex-row gap-3">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search theorems, topics, courses..." 
+          class="w-full px-4 py-2.5 bg-paper border border-line focus:border-ink focus:outline-none font-mono text-xs"
+        />
+        <select id="courseFilter" class="px-3 py-2.5 bg-paper border border-line focus:border-ink focus:outline-none font-mono text-xs">
+          <option value="all">All Subjects</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split-Pane Workspace: Index List (Left) + Live Reader (Right) -->
+  <main class="max-w-7xl w-full mx-auto px-6 md:px-12 flex-1 grid lg:grid-cols-12">
+    
+    <!-- Left Column: Note Index -->
+    <aside class="lg:col-span-4 lg:hairline-r py-8 lg:pr-6 space-y-2" id="notesList">
+      <div class="font-mono text-xs text-muted">Loading index...</div>
+    </aside>
+
+    <!-- Right Column: Document Reader -->
+    <section class="lg:col-span-8 py-8 lg:pl-10 flex flex-col">
+      <!-- Reader Toolbar -->
+      <div id="readerHeader" class="pb-5 mb-6 hairline-b flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span id="activeMeta" class="font-mono text-xs uppercase tracking-wider text-accent">Select a note</span>
+          <h2 id="activeTitle" class="text-2xl font-semibold mt-1">Welcome to the Notes Vault</h2>
+        </div>
+        <a id="downloadBtn" href="#" target="_blank" class="hidden font-mono text-xs px-3.5 py-2 border border-ink hover:bg-ink hover:text-paper transition">
+          Open Raw File ↗
+        </a>
+      </div>
+
+      <!-- Content Container (Markdown or PDF) -->
+      <div id="readerBody" class="flex-1">
+        <div class="p-8 border border-line bg-[#EFECE4]/50 text-sm text-muted leading-relaxed">
+          Select any monograph from the index on the left to render typeset LaTeX equations, code snippets, or compiled PDF lecture notes directly in this workspace.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl w-full mx-auto px-6 md:px-12 py-8 hairline-t font-mono text-xs text-muted flex justify-between">
+    <span>© 2026 Kartik Misra</span>
+    <span>Rendered with KaTeX & Marked</span>
+  </footer>
+
+  <script>
+    // Built-in fallback sample notes so the page works immediately even before you add notes/notes-index.json
+    const FALLBACK_NOTES = [
+      {
+        id: "sample-asymptotics",
+        title: "Asymptotic Properties of Maximum Likelihood Estimators",
+        course: "Statistical Inference",
+        date: "2026-11",
+        type: "inline-md",
+        summary: "Consistency, Cramér-Rao lower bound, Fisher information, and asymptotic normality of the MLE.",
+        content: `### 1. Regularity & Consistency\n\nLet $X_1, \\dots, X_n \\stackrel{\\text{i.i.d.}}{\\sim} f(x; \\theta)$ where $\\theta \\in \\Theta \\subseteq \\mathbb{R}^k$. Under standard Wald regularity conditions, the Maximum Likelihood Estimator $\\hat{\\theta}_n$ satisfies:\n\n$$\\hat{\\theta}_n \\xrightarrow{P} \\theta_0 \\quad \\text{as } n \\to \\infty$$\n\n### 2. Asymptotic Normality\n\nExpanding the score function $U(\\theta) = \\nabla_\\theta \\ell(\\theta)$ around the true parameter $\\theta_0$ yields:\n\n$$\\sqrt{n}(\\hat{\\theta}_n - \\theta_0) \\xrightarrow{d} \\mathcal{N}\\left(0, \\mathcal{I}(\\theta_0)^{-1}\\right)$$\n\nwhere $\\mathcal{I}(\\theta_0) = \\mathbb{E}_{\\theta_0}\\left[ -\\frac{\\partial^2}{\\partial \\theta \\partial \\theta^\\top} \\log f(X; \\theta_0) \\right]$ is the **Fisher Information Matrix**.\n\n> **Remark:** Because $\\hat{\\theta}_n$ achieves the Cramér–Rao lower bound asymptotically, it is Best Asymptotically Normal (BAN).\n\n\`\`\`r\n# Newton-Raphson step for 1D MLE\nnr_step <- function(theta, score, hessian) {\n  theta - score(theta) / hessian(theta)\n}\n\`\`\``
+      }
+    ];
+
+    let allNotes = [];
+    let activeId = null;
+
+    const notesListEl = document.getElementById('notesList');
+    const searchInput = document.getElementById('searchInput');
+    const courseFilter = document.getElementById('courseFilter');
+    const activeMeta = document.getElementById('activeMeta');
+    const activeTitle = document.getElementById('activeTitle');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const readerBody = document.getElementById('readerBody');
+
+    async function initNotes() {
+      try {
+        const res = await fetch('notes/notes-index.json');
+        if (!res.ok) throw new Error('No external index yet');
+        allNotes = await res.json();
+      } catch (e) {
+        allNotes = FALLBACK_NOTES;
+      }
+
+      // Populate Subject Dropdown
+      const courses = [...new Set(allNotes.map(n => n.course))];
+      courses.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        courseFilter.appendChild(opt);
+      });
+
+      renderSidebar();
+      if (allNotes.length > 0) loadNote(allNotes[0]);
+    }
+
+    function renderSidebar() {
+      const q = searchInput.value.toLowerCase();
+      const selectedCourse = courseFilter.value;
+
+      const filtered = allNotes.filter(n => {
+        const matchesCourse = selectedCourse === 'all' || n.course === selectedCourse;
+        const matchesText = n.title.toLowerCase().includes(q) || 
+                            n.summary.toLowerCase().includes(q) || 
+                            n.course.toLowerCase().includes(q);
+        return matchesCourse && matchesText;
+      });
+
+      notesListEl.innerHTML = '';
+      if (filtered.length === 0) {
+        notesListEl.innerHTML = '<div class="font-mono text-xs text-muted py-4">No matching notes found.</div>';
+        return;
+      }
+
+      filtered.forEach(note => {
+        const isSelected = note.id === activeId;
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left p-4 border transition cursor-pointer ${
+          isSelected 
+            ? 'border-ink bg-[#EFECE4]' 
+            : 'border-line bg-paper hover:border-ink/50'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider mb-1">
+            <span class="text-accent">${note.course}</span>
+            <span class="text-muted">${note.type === 'pdf' ? 'PDF' : 'MD + LaTeX'} • ${note.date}</span>
+          </div>
+          <div class="font-semibold text-sm leading-snug">${note.title}</div>
+          <p class="text-xs text-muted mt-1.5 line-clamp-2">${note.summary}</p>
+        `;
+        btn.onclick = () => loadNote(note);
+        notesListEl.appendChild(btn);
+      });
+    }
+
+    async function loadNote(note) {
+      activeId = note.id;
+      renderSidebar();
+
+      activeMeta.textContent = `${note.course} • ${note.date}`;
+      activeTitle.textContent = note.title;
+
+      if (note.file) {
+        downloadBtn.href = note.file;
+        downloadBtn.classList.remove('hidden');
+      } else {
+        downloadBtn.classList.add('hidden');
+      }
+
+      if (note.type === 'pdf') {
+        readerBody.innerHTML = `
+          <div class="w-full h-[75vh] border border-line bg-white">
+            <iframe src="${note.file}" class="w-full h-full" title="${note.title}"></iframe>
+          </div>
+        `;
+        return;
+      }
+
+      // Markdown Mode (either fetched from file or inline fallback)
+      let mdText = note.content || '';
+      if (note.file && !note.content) {
+        readerBody.innerHTML = '<div class="font-mono text-xs text-muted">Loading document...</div>';
+        try {
+          const res = await fetch(note.file);
+          mdText = await res.text();
+        } catch (err) {
+          mdText = '> **Error:** Could not load Markdown file. Check the path in `notes/notes-index.json`.';
+        }
+      }
+
+      readerBody.innerHTML = `<article class="prose-editorial">${marked.parse(mdText)}</article>`;
+
+      // Render LaTeX Math via KaTeX
+      renderMathInElement(readerBody, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    searchInput.addEventListener('input', renderSidebar);
+    courseFilter.addEventListener('change', renderSidebar);
+    initNotes();
+  </script>
+</body>
+</html>
