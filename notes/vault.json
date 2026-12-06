@@ -81,7 +81,7 @@
         "slug": "linear-regression",
         "title": "Linear Regression",
         "code": "TOP-2.1",
-        "description": "9 uploaded PDF note(s) in Linear Regression.",
+        "description": "10 uploaded PDF note(s) in Linear Regression.",
         "pdfs": [
           {
             "title": "01 Assumptions",
@@ -144,6 +144,13 @@
             "date": "2026-12",
             "pages": "PDF",
             "file": "notes/Supervised Machine Learning/Linear Regression/09-Transformation of Variable.pdf",
+            "summary": "Lecture notes & proofs \u2014 Linear Regression."
+          },
+          {
+            "title": "10 Feature Importance",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/Supervised Machine Learning/Linear Regression/10-Feature Importance.pdf",
             "summary": "Lecture notes & proofs \u2014 Linear Regression."
           }
         ]
