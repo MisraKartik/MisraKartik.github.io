@@ -81,7 +81,7 @@
         "slug": "linear-regression",
         "title": "Linear Regression",
         "code": "TOP-2.1",
-        "description": "10 uploaded PDF note(s) in Linear Regression.",
+        "description": "13 uploaded PDF note(s) in Linear Regression.",
         "pdfs": [
           {
             "title": "01 Assumptions",
@@ -151,6 +151,27 @@
             "date": "2026-12",
             "pages": "PDF",
             "file": "notes/Supervised Machine Learning/Linear Regression/10-Feature Importance.pdf",
+            "summary": "Lecture notes & proofs \u2014 Linear Regression."
+          },
+          {
+            "title": "11 Regularised Regression",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/Supervised Machine Learning/Linear Regression/11-Regularised Regression.pdf",
+            "summary": "Lecture notes & proofs \u2014 Linear Regression."
+          },
+          {
+            "title": "12 Outliers Leverage And Influence",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/Supervised Machine Learning/Linear Regression/12-Outliers Leverage and Influence.pdf",
+            "summary": "Lecture notes & proofs \u2014 Linear Regression."
+          },
+          {
+            "title": "13 Faqs",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/Supervised Machine Learning/Linear Regression/13-FAQs.pdf",
             "summary": "Lecture notes & proofs \u2014 Linear Regression."
           }
         ]
