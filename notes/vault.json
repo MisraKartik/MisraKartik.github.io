@@ -71,6 +71,96 @@
             "summary": "The very basics of SQL"
           }
         ]
+      },
+      {
+        "slug": "Join",
+        "title": "Join",
+        "code": "TOP-2.2",
+        "description": "INNER JOIN, LEFT and RIGHT JOIN",
+        "pdfs": [
+          {
+            "title": "01. Foundation",
+            "date": "2026-06",
+            "pages": "11 pp.",
+            "file": "notes/SQL/Foundation/SQL Foundation Notes.pdf",
+            "summary": "The very basics of SQL"
+          }
+        ]
+      },
+      {
+        "slug": "Window",
+        "title": "Window Functions",
+        "code": "TOP-2.3",
+        "description": "Some important window functions",
+        "pdfs": [
+          {
+            "title": "01. Foundation",
+            "date": "2026-06",
+            "pages": "11 pp.",
+            "file": "notes/SQL/Foundation/SQL Foundation Notes.pdf",
+            "summary": "The very basics of SQL"
+          }
+        ]
+      },
+      {
+        "slug": "Functions",
+        "title": "Functions",
+        "code": "TOP-2.4",
+        "description": "Some important window functions",
+        "pdfs": [
+          {
+            "title": "01. Foundation",
+            "date": "2026-06",
+            "pages": "11 pp.",
+            "file": "notes/SQL/Foundation/SQL Foundation Notes.pdf",
+            "summary": "The very basics of SQL"
+          }
+        ]
+      },
+      {
+        "slug": "Window",
+        "title": "Miscellaneous",
+        "code": "TOP-2.5",
+        "description": "Some important window functions",
+        "pdfs": [
+          {
+            "title": "01. Foundation",
+            "date": "2026-06",
+            "pages": "11 pp.",
+            "file": "notes/SQL/Foundation/SQL Foundation Notes.pdf",
+            "summary": "The very basics of SQL"
+          }
+        ]
+      },
+      {
+        "slug": "Window",
+        "title": "Common Table Expressions",
+        "code": "TOP-2.3",
+        "description": "Some important window functions",
+        "pdfs": [
+          {
+            "title": "01. Foundation",
+            "date": "2026-06",
+            "pages": "11 pp.",
+            "file": "notes/SQL/Foundation/SQL Foundation Notes.pdf",
+            "summary": "The very basics of SQL"
+          }
+        ]
+      },
+      {
+        "slug": "Window",
+        "title": "SQL vs Python",
+        "code": "TOP-2.3",
+        "description": "Some important window functions",
+        "pdfs": [
+          {
+            "title": "01. Foundation",
+            "date": "2026-06",
+            "pages": "11 pp.",
+            "file": "notes/SQL/Foundation/SQL Foundation Notes.pdf",
+            "summary": "The very basics of SQL"
+          }
+        ]
       }
     ]
   }
