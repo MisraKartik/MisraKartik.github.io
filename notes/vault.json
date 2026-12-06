@@ -58,16 +58,16 @@
     "description": "Relational algebra, window frames, CTE recursion, and query execution plans in PostgreSQL and DuckDB.",
     "topics": [
       {
-        "slug": "Foundatio",
-        "title": "Window Functions & Frame Clauses",
+        "slug": "Foundation",
+        "title": "Foundation",
         "code": "TOP-2.1",
-        "description": "PARTITION BY, ROWS vs RANGE frames, running aggregates, and cohort retention queries.",
+        "description": "Basics of SQL",
         "pdfs": [
           {
-            "title": "01. Analytical Window Functions & Frame Semantics",
+            "title": "01. Foundation",
             "date": "2026-06",
             "pages": "11 pp.",
-            "file": "notes/SQL/Foundatio/5c2a31f8-0d4d-4b0c-a269-5fe1bebefc50_Foundation.pdf",
+            "file": "notes/SQL/Foundation/SQL Foundation Notes.pdf",
             "summary": "Deep dive into LEAD/LAG, NTILE, moving averages, and gap-and-island patterns."
           }
         ]
