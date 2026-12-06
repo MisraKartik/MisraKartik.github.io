@@ -81,13 +81,20 @@
         "slug": "linear-regression",
         "title": "Linear Regression",
         "code": "TOP-2.1",
-        "description": "1 uploaded PDF note(s) in Linear Regression.",
+        "description": "2 uploaded PDF note(s) in Linear Regression.",
         "pdfs": [
           {
             "title": "01 Assumptions",
             "date": "2026-12",
             "pages": "PDF",
             "file": "notes/Supervised Machine Learning/Linear Regression/01-assumptions.pdf",
+            "summary": "Lecture notes & proofs \u2014 Linear Regression."
+          },
+          {
+            "title": "04 Multicollinearity",
+            "date": "2026-12",
+            "pages": "PDF",
+            "file": "notes/Supervised Machine Learning/Linear Regression/04-multicollinearity.pdf",
             "summary": "Lecture notes & proofs \u2014 Linear Regression."
           }
         ]
