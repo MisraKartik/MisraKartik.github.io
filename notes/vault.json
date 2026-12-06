@@ -12,10 +12,10 @@
         "description": "6 uploaded PDF note(s) in Sql.",
         "pdfs": [
           {
-            "title": "Sql Foundation Notes",
+            "title": "01 Foundation Notes",
             "date": "2026-12",
             "pages": "PDF",
-            "file": "notes/SQL/SQL Foundation Notes.pdf",
+            "file": "notes/SQL/01-Foundation Notes.pdf",
             "summary": "Lecture notes & proofs \u2014 Sql."
           },
           {
