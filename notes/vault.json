@@ -68,7 +68,7 @@
             "date": "2026-06",
             "pages": "11 pp.",
             "file": "notes/SQL/Foundation/SQL Foundation Notes.pdf",
-            "summary": "Deep dive into LEAD/LAG, NTILE, moving averages, and gap-and-island patterns."
+            "summary": "The very basics of SQL"
           }
         ]
       }
